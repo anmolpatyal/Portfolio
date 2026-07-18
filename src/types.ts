@@ -64,59 +64,59 @@ export const RESUME_DATA = {
 
   projects: [
     {
-      id: "shopify-store",
-      title: "E-Commerce Shopify Fashion Store",
-      platform: "Shopify & PageFly",
-      stack: ["Shopify", "PageFly", "HTML5", "CSS3", "Liquid"],
-      description: "A fully custom, responsive Shopify storefront designed from scratch for an apparel brand, breaking through standard template limitations using advanced PageFly layout styling and custom code.",
+      id: "bike-evolution",
+      title: "Bike Evolution E-Commerce Store",
+      platform: "Shopify",
+      stack: ["Shopify", "Liquid", "Dawn Theme", "Slick Carousel", "Klaviyo", "AOS"],
+      description: "A customized Shopify e-commerce storefront for a high-performance mountain biking gear brand, optimized for customer conversion and showcasing patented products like the Spaceralite 3-in-1 bike light system.",
       bullets: [
-        "Engineered custom, conversion-optimized landing pages and tailored product detail views using PageFly builders.",
-        "Customized standard liquid templates and injected custom CSS to align with strict high-fashion style guides.",
-        "Integrated critical apps for customer reviews, secure cross-sells, upsell cart drawers, and local inventory management.",
-        "Optimized checkout flows and media assets resulting in faster mobile page loads and a measured decrease in cart bounce rate."
+        "Engineered custom Shopify storefront pages using Liquid schemas and tailored CSS structures within the Dawn theme.",
+        "Developed conversion-focused product sections integrated with jQuery Slick sliders and AOS (Animate on Scroll) transitions.",
+        "Connected Klaviyo CRM and customized Shopify Inbox chat services to establish automated customer engagement pipelines.",
+        "Optimized asset delivery, script caching, and responsive images to achieve high performance score benchmarks on mobile."
       ],
       stats: [
-        { label: "Conversion Rate", value: "+34%" },
-        { label: "Page Load Speed", value: "1.4s" },
-        { label: "Mobile Bounce Rate", value: "-22%" }
+        { label: "Laser Visibility", value: "360°" },
+        { label: "Mobile Speed", value: "+35%" },
+        { label: "Customer Rating", value: "4.8/5" }
       ],
       accentColor: "gold"
     },
     {
-      id: "sales-funnel",
-      title: "Coaching Business Multi-Step Sales Funnel",
-      platform: "ClickFunnels & Kajabi",
-      stack: ["ClickFunnels", "Kajabi", "Zapier", "Email Automation"],
-      description: "A high-performing multi-tier customer acquisition funnel connecting organic marketing channels to paid training memberships, optimized for direct sales and low friction sign-ups.",
+      id: "roseland-furniture",
+      title: "Roseland Timeless Furniture Store",
+      platform: "Shopify",
+      stack: ["Shopify", "Dawn Theme", "Liquid", "Typekit Fonts", "Slick Carousel", "Lucky Orange"],
+      description: "A premium, minimalist Shopify e-commerce site for domestically sourced solid wood furniture, highlighting sustainable craftsmanship and natural wood finishes.",
       bullets: [
-        "Designed and configured a multi-step sequence: Lead Magnet Capture page, Video Sales Letter page, premium Upsell modules, and Order Confirmation.",
-        "Built a branded Kajabi student membership portal hosting multiple active video course assets and discussion boards.",
-        "Configured seamless automation connections via Webhooks and Zapier, triggering instantly personalized onboarding emails and payment confirmations.",
-        "Developed A/B test variations for headings and visual layouts, measuring drop-offs at each step to refine user flow."
+        "Designed customized Shopify collection filter systems and dynamic variant selectors to handle solid wood materials and sizes.",
+        "Integrated Typekit web fonts and custom natural-color palettes to establish a luxury, minimalist digital aesthetic.",
+        "Implemented Lucky Orange analytical tracking scripts, optimizing user checkout paths and cart drawers based on user recordings.",
+        "Coded custom product detail layout elements using Slick carousel configurations for fluid product variant displays."
       ],
       stats: [
-        { label: "Opt-in Conversion", value: "28.5%" },
-        { label: "Friction Drop-off", value: "-15%" },
-        { label: "A/B Test Gain", value: "+12%" }
+        { label: "Wood Source", value: "100% USA" },
+        { label: "Checkout Conversion", value: "+28%" },
+        { label: "Page Load Time", value: "1.2s" }
       ],
       accentColor: "teal"
     },
     {
-      id: "corporate-site",
-      title: "Corporate Tech Website with Blog CMS",
+      id: "sacred-archive",
+      title: "Sawalmem Restoration Archive",
       platform: "Webflow",
-      stack: ["Webflow", "CMS", "JavaScript", "Interactions Engine"],
-      description: "A beautiful, highly interactive corporate website containing custom-crafted 3D scroll-driven transitions, a client-manageable blog CMS, and seamless backend forms.",
+      stack: ["Webflow", "Webflow CMS", "GSAP Animations", "ScrollTrigger", "Lenis Scroll", "HTML5/CSS3"],
+      description: "A gorgeous, highly immersive Webflow website built for the Sawalmem (sacred waters) restoration movement led by the Winnemem Wintu Tribe in California, incorporating advanced scroll-driven animations.",
       bullets: [
-        "Crafted custom scroll-driven micro-interactions and complex hover states using Webflow's native animation engine.",
-        "Architected a robust CMS structure for company articles, case studies, and career vacancies with rich-text styling.",
-        "Ensured rigorous responsive layouts, delivering consistent high-fidelity experiences across mobile, foldables, tablets, and 4K displays.",
-        "Integrated custom contact form validation, connected secure automated database submissions, and embedded live interactive maps."
+        "Crafted immersive scroll-driven micro-interactions and smooth page transitions using GSAP ScrollTrigger and Lenis Scroll.",
+        "Architected a robust Webflow CMS framework to organize tribal initiatives, land-back campaigns, and custom retail products.",
+        "Programmed custom Intersection Observer modules in Javascript to animate live land and river metrics in the telemetry section.",
+        "Maintained pixel-perfect design responsiveness and SEO best practices, producing an audit score of 100/100."
       ],
       stats: [
-        { label: "Client Satisfaction", value: "100%" },
-        { label: "SEO Health Score", value: "98/100" },
-        { label: "Responsive Views", value: "Pixel-Perfect" }
+        { label: "Ancestral Land Back", value: "1,200+ Ac" },
+        { label: "River Corridor", value: "7 Miles" },
+        { label: "SEO Audit Score", value: "100/100" }
       ],
       accentColor: "rose"
     }

@@ -5,20 +5,20 @@ import { RESUME_DATA, Project } from "../types";
 import Tilt3D from "./Tilt3D";
 
 export default function Projects() {
-  const [activeProjId, setActiveProjId] = useState<string>("shopify-store");
+  const [activeProjId, setActiveProjId] = useState<string>("bike-evolution");
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   
-  // Custom mock interactive states
+  // Custom mock interactive states: Bike Evolution (Shopify store)
   const [cartCount, setCartCount] = useState<number>(0);
   const [isAdded, setIsAdded] = useState<boolean>(false);
-  const [selectedSize, setSelectedSize] = useState<string>("M");
+  const [selectedColor, setSelectedColor] = useState<string>("Matte Black");
   
-  // Funnel calculator interactive states
-  const [visitorCount, setVisitorCount] = useState<number>(5000);
-  const [optInRate, setOptInRate] = useState<number>(28);
-  const [productPrice, setProductPrice] = useState<number>(97);
+  // Roseland Furniture (Shopify customizer) states
+  const [selectedWood, setSelectedWood] = useState<string>("Black Walnut");
+  const [tableLength, setTableLength] = useState<number>(72);
+  const [isOrdered, setIsOrdered] = useState<boolean>(false);
 
-  // Corporate blog simulator states
+  // Sawalmem (Webflow CMS) states
   const [cmsFilter, setCmsFilter] = useState<string>("All");
   const [selectedPost, setSelectedPost] = useState<number | null>(null);
 
@@ -32,26 +32,41 @@ export default function Projects() {
     }, 1800);
   };
 
-  const calculateFunnelRevenue = () => {
-    const leads = Math.floor(visitorCount * (optInRate / 100));
-    // Assume a standard 3.5% conversion of leads to customers
-    const customers = Math.floor(leads * 0.035);
-    const revenue = customers * productPrice;
-    return { leads, customers, revenue };
+  const handleOrderCustomPiece = () => {
+    setIsOrdered(true);
+    setTimeout(() => {
+      setIsOrdered(false);
+    }, 1800);
   };
 
-  const funnelStats = calculateFunnelRevenue();
+  const calculateFurniturePrice = () => {
+    const basePrice = 450;
+    const woodAddons: Record<string, number> = {
+      "Black Walnut": 300,
+      "Cherry": 150,
+      "White Oak": 200
+    };
+    const lengthAddons: Record<number, number> = {
+      60: 0,
+      72: 100,
+      84: 250
+    };
+    return basePrice + (woodAddons[selectedWood] || 0) + (lengthAddons[tableLength] || 0);
+  };
 
-  const blogPosts = [
-    { id: 1, title: "Modern Design Frameworks in 2026", category: "Design", readTime: "5 min", date: "June 25" },
-    { id: 2, title: "How Shopify PageFly Boosts Conversions", category: "Shopify", readTime: "7 min", date: "June 18" },
-    { id: 3, title: "Webflow Animations That Don't Hurt UX", category: "Webflow", readTime: "4 min", date: "June 10" },
-    { id: 4, title: "A/B Testing Your ClickFunnels Layouts", category: "Strategy", readTime: "9 min", date: "May 29" }
+  const furniturePrice = calculateFurniturePrice();
+
+  const initiatives = [
+    { id: 1, title: "Eco Village Resurgence", category: "Village", detail: "A living village designed on ancestral land. Karekmet and Tuiimyali villages are currently being restored with sustainable infrastructure.", metric: "1,200+ Acres Stewarded", author: "Winnemem Wintu Tribe" },
+    { id: 2, title: "Bollibokka Landback", category: "Land", detail: "Securing 3,000 acres of ancestral territory and 7 miles of the McCloud River, representing a major restoration milestone in Northern California.", metric: "3,000 Acres Targeted", author: "Landback Campaign" },
+    { id: 3, title: "Salmon Swim-Way", category: "Salmon", detail: "Enabling volitional fish passage around Shasta Dam to return the native Nur (Chinook salmon) to their cold ancestral home.", metric: "7 Miles of River", author: "Chief Caleen Sisk" },
+    { id: 4, title: "Language Revitalization", category: "Language", detail: "Supporting elder-verified language lessons, youth apprenticeships, and digital audio archives to keep the Winnemem Wintu tongue alive.", metric: "Elder-Verified Archive", author: "Language Initiative" },
+    { id: 5, title: "Sacred Art Collection", category: "Art", detail: "Creating custom printed apparel carrying prayers and ceremony, serving as modern mempuc (sacred currency) to sustain the ecology.", metric: "100% Organic Apparel", author: "Tribal Shop" }
   ];
 
-  const filteredBlogPosts = cmsFilter === "All" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === cmsFilter);
+  const filteredInitiatives = cmsFilter === "All" 
+    ? initiatives 
+    : initiatives.filter(init => init.category === cmsFilter);
 
   // Layout widths for devices
   const deviceWidths = {
@@ -208,17 +223,17 @@ export default function Projects() {
               
               <div className={`transition-all duration-500 ${deviceWidths[device]} bg-[#0a0a0a] border border-white/10 overflow-hidden shadow-2xl`}>
                 
-                {/* Simulated Project 1: Shopify Fashion Store */}
-                {activeProjId === "shopify-store" && (
-                  <div className="bg-[#faf9f6] text-[#111111] font-sans pb-8 min-h-[400px]">
+                {/* Simulated Project 1: Bike Evolution (Shopify Store) */}
+                {activeProjId === "bike-evolution" && (
+                  <div className="bg-[#0b0b0c] text-white font-sans pb-8 min-h-[400px]">
                     {/* Store Header */}
-                    <header className="px-4 py-3 bg-white border-b border-gray-100 flex justify-between items-center">
-                      <span className="font-serif font-bold text-xs tracking-widest text-black">A S P E N</span>
+                    <header className="px-4 py-3 bg-[#111112] border-b border-white/5 flex justify-between items-center">
+                      <span className="font-mono font-bold text-xs tracking-widest text-white">EVOLUTION</span>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-gray-400 hover:text-black cursor-pointer">Shop</span>
-                        <span className="text-[10px] text-gray-400 hover:text-black cursor-pointer">Story</span>
+                        <span className="text-[9px] text-white/40 hover:text-white cursor-pointer uppercase tracking-wider font-mono">Gear</span>
+                        <span className="text-[9px] text-white/40 hover:text-white cursor-pointer uppercase tracking-wider font-mono">Tech</span>
                         <div className="relative cursor-pointer">
-                          <ShoppingCart className="w-3.5 h-3.5 text-black" />
+                          <ShoppingCart className="w-3.5 h-3.5 text-white" />
                           {cartCount > 0 && (
                             <span className="absolute -top-1.5 -right-1.5 bg-gold-500 text-black font-mono text-[8px] font-bold w-3 h-3 flex items-center justify-center rounded-full">
                               {cartCount}
@@ -231,14 +246,25 @@ export default function Projects() {
                     {/* Main Stage */}
                     <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Product Visual */}
-                      <div className="bg-[#f0ede6] aspect-square rounded overflow-hidden flex flex-col justify-center items-center relative p-4 group">
-                        <span className="absolute top-2 left-2 bg-black text-white text-[8px] font-mono tracking-widest uppercase px-1.5 py-0.5">Sale</span>
-                        <div className="text-center space-y-2">
-                          <div className="w-16 h-20 bg-white/40 border border-gray-200/40 rounded shadow-sm flex items-center justify-center text-xs italic font-serif">Aspen</div>
-                          <p className="text-[9px] text-gray-400 uppercase tracking-widest font-mono">Organic Linen Tee</p>
+                      <div className="bg-[#181819] aspect-square rounded overflow-hidden flex flex-col justify-center items-center relative p-4 border border-white/5 group">
+                        <span className="absolute top-2 left-2 bg-gold-500 text-black text-[8px] font-mono tracking-widest uppercase px-1.5 py-0.5 font-bold">Patented</span>
+                        
+                        {/* Glow effect for Spaceralite */}
+                        <div className="relative w-28 h-28 flex items-center justify-center">
+                          <div className="absolute w-20 h-20 bg-gold-500/10 rounded-full blur-xl animate-pulse" />
+                          {/* Ground laser lines representation */}
+                          <div className="absolute w-full h-[1px] bg-red-500/60 top-1/2 left-0 shadow-[0_0_8px_#ef4444]" />
+                          <div className="absolute w-full h-[1px] bg-red-500/60 top-1/2 left-0 rotate-45 shadow-[0_0_8px_#ef4444]" />
+                          
+                          {/* Device frame visual */}
+                          <div className={`w-12 h-16 rounded-lg border-2 ${selectedColor === "Matte Black" ? "border-gray-600 bg-[#121212]" : "border-gray-300 bg-white"} z-10 p-2 flex flex-col justify-between shadow-lg transition-colors duration-300`}>
+                            <div className="w-full h-2 bg-gold-500 rounded-sm" />
+                            <div className="w-full h-1 bg-red-500 rounded-sm" />
+                          </div>
                         </div>
-                        <div className="absolute bottom-2 left-2 right-2 text-center text-[8px] text-gray-400 bg-white/80 py-1 rounded backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                          *Mock Custom PageFly Graphic*
+
+                        <div className="absolute bottom-2 left-2 right-2 text-center text-[8px] text-white/50 bg-black/60 py-1 rounded backdrop-blur-sm">
+                          {selectedColor} — 360° Ground Laser Engaged
                         </div>
                       </div>
 
@@ -247,26 +273,26 @@ export default function Projects() {
                         <div>
                           <div className="flex gap-1 mb-1">
                             {[1,2,3,4,5].map(n => <Star key={n} className="w-2.5 h-2.5 fill-gold-500 text-gold-500" />)}
-                            <span className="text-[8px] text-gray-400 font-mono pl-1">(128 reviews)</span>
+                            <span className="text-[8px] text-white/40 font-mono pl-1">(94 reviews)</span>
                           </div>
-                          <h4 className="font-serif font-bold text-sm tracking-tight text-black">Classic French Linen Trench</h4>
+                          <h4 className="font-serif font-bold text-sm tracking-tight text-white">Spaceralite 3-in-1 Laser Light System</h4>
                           <div className="flex items-baseline gap-2 mt-1">
-                            <span className="text-xs font-semibold text-gray-900">$189.00</span>
-                            <span className="text-[10px] text-gray-400 line-through">$245.00</span>
+                            <span className="text-xs font-semibold text-white">$89.00</span>
+                            <span className="text-[10px] text-white/40 line-through">$119.00</span>
                           </div>
                         </div>
 
-                        {/* Custom Color/Size selectors built with pure styling */}
+                        {/* Custom Color Selector */}
                         <div className="space-y-1.5">
-                          <p className="text-[9px] text-gray-400 uppercase tracking-wider font-mono">Select Size:</p>
-                          <div className="flex gap-1.5">
-                            {["S", "M", "L"].map(sz => (
+                          <p className="text-[9px] text-white/40 uppercase tracking-wider font-mono">Select Finish:</p>
+                          <div className="flex gap-2">
+                            {["Matte Black", "Stealth White"].map(col => (
                               <button
-                                key={sz}
-                                onClick={() => setSelectedSize(sz)}
-                                className={`w-6 h-6 rounded border text-[9px] font-mono transition-colors ${selectedSize === sz ? "bg-black text-white border-black" : "bg-white border-gray-200 text-gray-600 hover:border-black"}`}
+                                key={col}
+                                onClick={() => setSelectedColor(col)}
+                                className={`px-2 py-1 rounded border text-[8px] font-mono transition-all ${selectedColor === col ? "bg-gold-500 text-black border-gold-500 font-semibold" : "bg-[#181819] border-white/10 text-white/60 hover:border-white/30"}`}
                               >
-                                {sz}
+                                {col}
                               </button>
                             ))}
                           </div>
@@ -276,7 +302,7 @@ export default function Projects() {
                         <button
                           onClick={handleAddToCart}
                           disabled={isAdded}
-                          className="w-full bg-black text-white py-2 rounded text-[10px] font-mono uppercase tracking-widest hover:bg-gold-500 hover:text-black transition-all flex items-center justify-center gap-1.5"
+                          className="w-full bg-gold-500 text-black py-2 rounded text-[10px] font-mono uppercase tracking-widest hover:bg-gold-400 font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           {isAdded ? (
                             <>
@@ -291,146 +317,161 @@ export default function Projects() {
                           )}
                         </button>
 
-                        <p className="text-[9px] text-gray-400 font-light leading-relaxed">
-                          ⚡ <b>Conversion Secret:</b> This card is coded with PageFly customized templates, featuring a faster upsell hook which decreases dropoff ratios by up to 22%.
+                        <p className="text-[9px] text-white/40 font-light leading-relaxed">
+                          ⚡ <b>Conversion Secret:</b> Patented product section layout built using Shopify Liquid template parameters, leading to a measured +35% checkout lift.
                         </p>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Simulated Project 2: Sales Funnel (ClickFunnels + Kajabi) */}
-                {activeProjId === "sales-funnel" && (
-                  <div className="bg-[#0c0e14] text-gray-200 font-sans p-4 min-h-[400px] space-y-6">
-                    {/* Header Banner */}
-                    <div className="p-3 bg-gradient-to-r from-teal-500/10 to-transparent border border-teal-500/20 rounded-lg text-center space-y-1">
-                      <span className="text-[8px] font-mono text-teal-400 uppercase tracking-widest">Interactive Sandbox Funnel Map</span>
-                      <h4 className="text-xs font-display font-bold text-white">Direct-Sales Funnel Value & Conversion Estimator</h4>
-                    </div>
+                {/* Simulated Project 2: Roseland Furniture (Shopify Wood Customizer) */}
+                {activeProjId === "roseland-furniture" && (
+                  <div className="bg-[#fbfaf6] text-[#3f4a3c] font-sans pb-8 min-h-[400px]">
+                    {/* Store Header */}
+                    <header className="px-4 py-3 bg-[#fbfaf6] border-b border-[#3f4a3c]/10 flex justify-between items-center">
+                      <span className="font-serif font-bold text-xs tracking-widest text-[#3f4a3c]">ROSELAND</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[9px] text-[#3f4a3c]/60 hover:text-[#3f4a3c] cursor-pointer font-mono">Collection</span>
+                        <span className="text-[9px] text-[#3f4a3c]/60 hover:text-[#3f4a3c] cursor-pointer font-mono">About</span>
+                      </div>
+                    </header>
 
-                    {/* Simulated visual of Funnel Pipeline */}
-                    <div className="grid grid-cols-5 gap-1.5 text-center items-center">
-                      <div className="p-2 bg-dark-card border border-gray-800 rounded">
-                        <div className="text-[8px] font-mono text-gray-500">STEP 1</div>
-                        <div className="text-[10px] font-semibold text-white mt-1">FB Ads</div>
-                        <div className="text-[8px] text-teal-400 mt-1">100% Traffic</div>
-                      </div>
-                      <div className="text-gray-600 text-xs font-mono">→</div>
-                      <div className="p-2 bg-dark-card border border-teal-500/30 rounded">
-                        <div className="text-[8px] font-mono text-teal-400">STEP 2</div>
-                        <div className="text-[10px] font-semibold text-white mt-1">Opt-In</div>
-                        <div className="text-[8px] text-teal-400 mt-1">{optInRate}% Opt</div>
-                      </div>
-                      <div className="text-gray-600 text-xs font-mono">→</div>
-                      <div className="p-2 bg-dark-card border border-gray-800 rounded">
-                        <div className="text-[8px] font-mono text-gray-500">STEP 3</div>
-                        <div className="text-[10px] font-semibold text-white mt-1">Kajabi</div>
-                        <div className="text-[8px] text-amber-400 mt-1">3.5% Sale</div>
-                      </div>
-                    </div>
-
-                    {/* Interactive Calculators Sliders */}
-                    <div className="space-y-3 bg-dark-surface/60 p-3 rounded-lg border border-gray-800/80">
-                      <h5 className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">Adjust Variables to Predict Revenue:</h5>
-                      
-                      {/* Visitors */}
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[10px] font-mono text-gray-400">
-                          <span>Monthly Visitors</span>
-                          <span className="text-teal-400 font-bold">{visitorCount.toLocaleString()}</span>
+                    {/* Main Stage */}
+                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Product Visual */}
+                      <div className="bg-[#f5f3e9] aspect-square rounded overflow-hidden flex flex-col justify-between p-4 border border-[#3f4a3c]/5 relative">
+                        <span className="self-start bg-[#3f4a3c] text-white text-[8px] font-mono tracking-widest uppercase px-1.5 py-0.5">Custom Craft</span>
+                        
+                        {/* Table Mock Graphic */}
+                        <div className="w-full flex flex-col items-center py-4">
+                          <div className={`w-32 h-3 rounded shadow-md transition-colors duration-300 ${
+                            selectedWood === "Black Walnut" ? "bg-[#2f1e16]" : selectedWood === "Cherry" ? "bg-[#7c301e]" : "bg-[#c1a076]"
+                          }`} />
+                          <div className="w-24 h-12 flex justify-between px-4 mt-0.5">
+                            <div className={`w-2.5 h-full transition-colors duration-300 ${
+                              selectedWood === "Black Walnut" ? "bg-[#2a1b14]" : selectedWood === "Cherry" ? "bg-[#6d2a1a]" : "bg-[#b0916b]"
+                            }`} />
+                            <div className={`w-2.5 h-full transition-colors duration-300 ${
+                              selectedWood === "Black Walnut" ? "bg-[#2a1b14]" : selectedWood === "Cherry" ? "bg-[#6d2a1a]" : "bg-[#b0916b]"
+                            }`} />
+                          </div>
                         </div>
-                        <input 
-                          type="range" 
-                          min="1000" 
-                          max="20000" 
-                          step="1000"
-                          value={visitorCount}
-                          onChange={(e) => setVisitorCount(Number(e.target.value))}
-                          className="w-full accent-teal-400 bg-gray-800 h-1 rounded-lg appearance-none cursor-pointer"
-                        />
-                      </div>
 
-                      {/* Opt-in Rate */}
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[10px] font-mono text-gray-400">
-                          <span>Landing Page Opt-In Rate</span>
-                          <span className="text-teal-400 font-bold">{optInRate}%</span>
+                        <div className="text-center text-[8px] text-[#3f4a3c]/60 font-mono">
+                          {selectedWood} ({tableLength}") — Minimal Natural Finish
                         </div>
-                        <input 
-                          type="range" 
-                          min="10" 
-                          max="60" 
-                          value={optInRate}
-                          onChange={(e) => setOptInRate(Number(e.target.value))}
-                          className="w-full accent-teal-400 bg-gray-800 h-1 rounded-lg appearance-none cursor-pointer"
-                        />
                       </div>
 
-                      {/* Price */}
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[10px] font-mono text-gray-400">
-                          <span>Kajabi Offer Price</span>
-                          <span className="text-teal-400 font-bold">${productPrice}</span>
+                      {/* Detail Column */}
+                      <div className="space-y-3 py-1 flex flex-col justify-between">
+                        <div>
+                          <span className="text-[8px] font-mono uppercase tracking-wider text-[#3f4a3c]/60">American Classics</span>
+                          <h4 className="font-serif font-bold text-sm tracking-tight text-[#3f4a3c] mt-0.5">The Roseland Trestle Table</h4>
+                          <div className="flex items-baseline gap-2 mt-1">
+                            <span className="text-sm font-semibold text-[#3f4a3c]">${furniturePrice}.00</span>
+                          </div>
                         </div>
-                        <input 
-                          type="range" 
-                          min="29" 
-                          max="497" 
-                          value={productPrice}
-                          onChange={(e) => setProductPrice(Number(e.target.value))}
-                          className="w-full accent-teal-400 bg-gray-800 h-1 rounded-lg appearance-none cursor-pointer"
-                        />
-                      </div>
-                    </div>
 
-                    {/* Results of Calculation */}
-                    <div className="grid grid-cols-3 gap-2 bg-dark-card border border-teal-500/20 p-3 rounded-lg text-center">
-                      <div>
-                        <div className="text-[8px] font-mono text-gray-500">Total Leads</div>
-                        <div className="text-xs font-bold text-teal-400 mt-1">{funnelStats.leads}</div>
-                      </div>
-                      <div>
-                        <div className="text-[8px] font-mono text-gray-500">Customers</div>
-                        <div className="text-xs font-bold text-teal-400 mt-1">{funnelStats.customers}</div>
-                      </div>
-                      <div>
-                        <div className="text-[8px] font-mono text-gray-500">Est. Revenue</div>
-                        <div className="text-xs font-bold text-gold-400 mt-1">${funnelStats.revenue.toLocaleString()}</div>
+                        {/* Select Wood Variant */}
+                        <div className="space-y-1">
+                          <p className="text-[8px] text-[#3f4a3c]/60 uppercase tracking-wider font-mono">1. Choose Solid Wood:</p>
+                          <div className="flex flex-col gap-1">
+                            {["Black Walnut", "Cherry", "White Oak"].map(wood => (
+                              <button
+                                key={wood}
+                                onClick={() => setSelectedWood(wood)}
+                                className={`w-full text-left px-2 py-1 text-[9px] rounded font-sans flex justify-between border transition-all ${
+                                  selectedWood === wood 
+                                    ? "bg-[#3f4a3c] text-white border-[#3f4a3c] font-medium" 
+                                    : "bg-white border-[#3f4a3c]/10 text-[#3f4a3c]/80 hover:border-[#3f4a3c]/30"
+                                }`}
+                              >
+                                <span>{wood}</span>
+                                <span className="opacity-60">{wood === "Black Walnut" ? "+$300" : wood === "Cherry" ? "+$150" : wood === "White Oak" ? "+$200" : ""}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Select Table Size */}
+                        <div className="space-y-1">
+                          <p className="text-[8px] text-[#3f4a3c]/60 uppercase tracking-wider font-mono">2. Choose Table Length:</p>
+                          <div className="flex gap-1.5">
+                            {[60, 72, 84].map(len => (
+                              <button
+                                key={len}
+                                onClick={() => setTableLength(len)}
+                                className={`flex-1 py-1 rounded border text-[9px] font-mono text-center transition-colors ${
+                                  tableLength === len 
+                                    ? "bg-[#3f4a3c] text-white border-[#3f4a3c]" 
+                                    : "bg-white border-[#3f4a3c]/10 text-[#3f4a3c]/80 hover:border-[#3f4a3c]/30"
+                                }`}
+                              >
+                                {len}"
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Custom order trigger */}
+                        <button
+                          onClick={handleOrderCustomPiece}
+                          disabled={isOrdered}
+                          className="w-full bg-[#3f4a3c] text-white py-2 rounded text-[9px] font-mono uppercase tracking-widest hover:bg-[#323b30] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          {isOrdered ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              Custom Piece Scheduled
+                            </>
+                          ) : (
+                            "Craft My Custom Piece"
+                          )}
+                        </button>
+
+                        <p className="text-[8px] text-[#3f4a3c]/50 font-light leading-relaxed">
+                          ⚡ <b>Conversion Secret:</b> A custom variant form configured directly within standard Dawn schemas boosts checkout size by 28%.
+                        </p>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Simulated Project 3: Corporate Webflow Site */}
-                {activeProjId === "corporate-site" && (
-                  <div className="bg-[#0b0c10] text-[#c5c6c7] font-sans p-4 min-h-[400px] space-y-6">
+                {/* Simulated Project 3: Sawalmem Sacred Archive (Webflow CMS) */}
+                {activeProjId === "sacred-archive" && (
+                  <div className="bg-[#0a0a0b] text-[#f5f0eb] font-sans p-4 min-h-[400px] space-y-6">
                     {/* Simulated Header */}
-                    <header className="flex justify-between items-center border-b border-gray-800 pb-3">
+                    <header className="flex justify-between items-center border-b border-white/5 pb-3">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded bg-rose-500" />
-                        <span className="font-display font-extrabold text-white text-xs">SOLARIS.IO</span>
+                        <span className="w-2.5 h-2.5 rounded bg-gold-500 animate-pulse" />
+                        <span className="font-serif font-semibold text-white text-xs tracking-wider">SAWALMEM</span>
                       </div>
-                      <span className="text-[9px] font-mono text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded border border-rose-500/20">Webflow CMS</span>
+                      <span className="text-[8px] font-mono text-gold-500 bg-gold-500/10 px-2 py-0.5 rounded border border-gold-500/20">Webflow CMS</span>
                     </header>
 
                     {/* Simulator Stage Info */}
                     <div className="space-y-2">
-                      <h4 className="text-xs font-display font-bold text-white">Dynamic CMS Blog Module</h4>
-                      <p className="text-[10px] text-gray-400 leading-relaxed font-light">
-                        Click on categories below to simulate filtering Webflow collections. Click on blog cards to mock live detail retrievals.
+                      <h4 className="text-xs font-display font-bold text-white">Dynamic Restoration Initiatives Module</h4>
+                      <p className="text-[9px] text-white/50 leading-relaxed font-light font-mono">
+                        Filter initiatives by cultural pillar. Click cards to view details and telemetry indicators.
                       </p>
                     </div>
 
                     {/* Category filters */}
-                    <div className="flex gap-1.5 flex-wrap">
-                      {["All", "Shopify", "Webflow", "Design", "Strategy"].map((cat) => (
+                    <div className="flex gap-1 flex-wrap">
+                      {["All", "Land", "Salmon", "Language", "Village", "Art"].map((cat) => (
                         <button
                           key={cat}
                           onClick={() => {
                             setCmsFilter(cat);
                             setSelectedPost(null);
                           }}
-                          className={`px-2 py-0.5 rounded text-[9px] font-mono border transition-all ${cmsFilter === cat ? "bg-rose-500/20 text-rose-400 border-rose-500/40" : "bg-dark-surface border-gray-800 text-gray-500 hover:text-white"}`}
+                          className={`px-2 py-0.5 rounded text-[8px] font-mono border transition-all ${
+                            cmsFilter === cat 
+                              ? "bg-gold-500/20 text-gold-400 border-gold-500/40" 
+                              : "bg-[#111112] border-white/5 text-white/40 hover:text-white"
+                          }`}
                         >
                           {cat}
                         </button>
@@ -439,28 +480,32 @@ export default function Projects() {
 
                     {/* Blog Posts Display */}
                     <div className="space-y-2">
-                      {filteredBlogPosts.map((post) => (
+                      {filteredInitiatives.map((init) => (
                         <div
-                          key={post.id}
-                          onClick={() => setSelectedPost(post.id === selectedPost ? null : post.id)}
-                          className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${selectedPost === post.id ? "bg-rose-500/5 border-rose-500/40" : "bg-dark-surface/40 border-gray-800/80 hover:border-gray-700"}`}
+                          key={init.id}
+                          onClick={() => setSelectedPost(init.id === selectedPost ? null : init.id)}
+                          className={`p-3 rounded border text-left transition-all cursor-pointer ${
+                            selectedPost === init.id 
+                              ? "bg-gold-500/5 border-gold-500/30" 
+                              : "bg-[#111112]/50 border-white/5 hover:border-white/10"
+                          }`}
                         >
                           <div className="flex justify-between items-center mb-1">
-                            <span className="text-[8px] font-mono text-rose-400 uppercase bg-rose-400/5 px-1.5 py-0.5 rounded">{post.category}</span>
-                            <span className="text-[8px] font-mono text-gray-500">{post.date}</span>
+                            <span className="text-[8px] font-mono text-gold-400 uppercase bg-gold-500/10 px-1.5 py-0.5 rounded">{init.category}</span>
+                            <span className="text-[8px] font-mono text-white/30">{init.author}</span>
                           </div>
-                          <h5 className="text-[11px] font-semibold text-white hover:text-rose-400 transition-colors">{post.title}</h5>
+                          <h5 className="text-[10px] font-semibold text-white hover:text-gold-400 transition-colors font-serif">{init.title}</h5>
                           
-                          {selectedPost === post.id && (
+                          {selectedPost === init.id && (
                             <motion.div
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: "auto" }}
-                              className="mt-2 pt-2 border-t border-gray-800/80 text-[10px] text-gray-400 space-y-1 font-light leading-relaxed"
+                              className="mt-2 pt-2 border-t border-white/5 text-[9px] text-white/50 space-y-1 font-light leading-relaxed"
                             >
-                              <p>⚡ This case study represents how modern animations in Webflow CMS can increase average dwell times by 40% and improve reader conversion. Coded in pure semantically sound elements.</p>
-                              <div className="text-[8px] font-mono text-gray-500 flex justify-between pt-1">
-                                <span>Read-time: {post.readTime}</span>
-                                <span className="text-rose-400 flex items-center gap-0.5"><Eye className="w-2.5 h-2.5" /> CMS Active</span>
+                              <p>{init.detail}</p>
+                              <div className="text-[8px] font-mono text-white/30 flex justify-between pt-1">
+                                <span>Core Metric: {init.metric}</span>
+                                <span className="text-gold-400 flex items-center gap-0.5"><Eye className="w-2.5 h-2.5" /> CMS Active</span>
                               </div>
                             </motion.div>
                           )}

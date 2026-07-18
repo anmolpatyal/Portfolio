@@ -28,13 +28,46 @@ export default function Contact() {
     }
   };
 
-  const handleFormSubmit = (e: FormEvent) => {
+  const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || RESUME_DATA.email;
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          budget: formState.budget,
+          message: formState.message,
+          _subject: `New Project Inquiry from ${formState.name}`
+        })
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        // Reset form input values
+        setFormState({
+          name: "",
+          email: "",
+          budget: "$1k - $3k",
+          message: ""
+        });
+      } else {
+        alert("There was an issue sending your message. Please try copying my email directly.");
+      }
+    } catch (error) {
+      console.error("FormSubmit Error:", error);
+      alert("There was an issue sending your message. Please try copying my email directly.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-    }, 1200);
+    }
   };
 
   const handlePrintResume = () => {
