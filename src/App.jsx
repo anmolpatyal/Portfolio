@@ -11,6 +11,7 @@ import ContactSection from './components/ContactSection.jsx';
 import Preloader from './components/Preloader.jsx';
 import VideoFooter from './components/VideoFooter.jsx';
 import AboutPage from './components/AboutPage.jsx';
+import useSectionTransitions from './hooks/useSectionTransitions.js';
 
 export default function App() {
   const isAbout = window.location.pathname.replace(/\/$/, '') === '/about';
@@ -18,6 +19,7 @@ export default function App() {
     document.title = isAbout ? 'About Anmol Patial — Designer & Developer' : 'Anmol Patial — Designer & React Developer';
   }, [isAbout]);
   const [loading, setLoading] = useState(true);
+  useSectionTransitions(!loading);
   const [project, setProject] = useState(null);
   const [copied, setCopied] = useState(false);
   const dialog = useRef(null);

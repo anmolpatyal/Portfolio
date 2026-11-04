@@ -23,3 +23,11 @@ main>.contact-redesigned{padding-top:110px;padding-bottom:30px;margin-bottom:24p
 .navigation{padding-inline:var(--page-gutter)}
 @media(max-width:900px){main>.section-pad{margin-inline:20px}.hero-intro{top:24%}}
 @media(max-width:600px){main>.section-pad{margin:14px 10px 0;border-radius:16px}main>.compact-toolkit{padding:88px 6% 26px}main>.folder-work-section{padding:85px 6% 35px}main>.approach-section{padding:0}main>.contact-redesigned{padding:90px 6% 25px;margin-bottom:14px}.hero-name{font-size:15.3vw}.hero-intro h1{font-size:clamp(32px,8.7vw,44px)}.section-marker{top:23px}.about-project-links{grid-template-columns:1fr;gap:28px}.navigation{padding-inline:20px}}
+
+/* Shared scene transitions follow the page scroll in both directions. */
+[data-scroll-transition]{opacity:var(--scene-opacity,1)}
+[data-scroll-transition="flow"]{translate:0 var(--scene-shift,0px)}
+/* Sticky scenes keep their coordinate system intact throughout their hold. */
+[data-scroll-transition="pinned"]{translate:none}
+[data-scroll-transition]:focus-within{opacity:1}
+@media(prefers-reduced-motion:reduce){[data-scroll-transition]{opacity:1;translate:none}}

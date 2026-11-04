@@ -1,5 +1,6 @@
-﻿import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import SectionMarker from './SectionMarker.jsx';
+import './intro.css';
 
 export default function IntroSection() {
   const section = useRef(null);
@@ -34,16 +35,17 @@ export default function IntroSection() {
     };
   }, []);
 
-  return <section ref={section} className="intro-section section-pad scroll-intro" id="intro" aria-label="Introduction">
+  return <section ref={section} className="intro-section section-pad scroll-intro intro-polished" id="intro" aria-label="Introduction">
     <SectionMarker number="01" title="Introduction" />
     <div className="intro-scene">
-    <div className="section-label reveal">● &nbsp; Good design. Real purpose.</div>
+    <div className="intro-scene-label reveal"><span /> A LITTLE STRATEGY. A LITTLE PERSONALITY.</div>
     <h2 className="intro-title" aria-label="Making people click and scroll with a little feeling.">
       <span className="intro-line" aria-hidden="true"><span className="intro-line-content">Making people</span></span>
-      <span className="intro-line"><span className="intro-line-content"><a href="#work" className="click-word" aria-label="Curious? Explore selected work"><span className="click-label" aria-hidden="true">click</span><span className="click-curious" aria-hidden="true">A little<br />curious?</span><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M8 4v52l14-13 12 24 12-6-12-22 20-3Z" /></svg></a><span aria-hidden="true"> & <span className="scroll-word">scro<span className="scroll-stem">l</span><span className="scroll-stem second-stem">l</span><span className="intro-scroll-arrow">↓</span></span></span></span></span>
-      <span className="intro-line" aria-hidden="true"><span className="intro-line-content">with a little <em>feeling.</em></span></span>
+      <span className="intro-line"><span className="intro-line-content"><a href="#work" className="click-word" aria-label="Curious? Explore selected work"><span className="click-label" aria-hidden="true">click</span><span className="click-curious" aria-hidden="true">Take a<br />closer look.</span><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M8 4v52l14-13 12 24 12-6-12-22 20-3Z" /></svg></a><span className="intro-ampersand" aria-hidden="true"> & </span><span className="scroll-word" aria-hidden="true">scroll<span className="intro-scroll-arrow">↓</span><svg className="intro-scroll-underline" viewBox="0 0 340 20"><path d="M4 14Q155 0 332 9" /></svg></span></span></span>
+      <span className="intro-line" aria-hidden="true"><span className="intro-line-content">with a little <em>feeling<span className="feeling-dot">.</span></em></span></span>
     </h2>
-    <div className="intro-bottom reveal"><span className="asterisk" aria-hidden="true">✳</span><p>I’m Anmol. I bring together design and development to create websites that look good, feel right, and work beautifully.</p><a href="#work" className="circle-link" aria-label="Explore my work">↓</a></div>
+    <div className="intro-bottom reveal"><div className="intro-signature"><span className="asterisk" aria-hidden="true">✳</span><span>DESIGNED TO CONNECT.<br />BUILT TO WORK.</span></div><p>I’m Anmol. I bring design and development together to make your website feel like your brand — right down to the last interaction.</p><a href="#work" className="intro-explore"><span>See what I mean</span><span className="circle-link" aria-hidden="true">↗</span></a></div>
+    <div className="intro-scroll-progress" aria-hidden="true"><span>DESIGN</span><i><span /></i><span>DEVELOPMENT</span></div>
     <span className="floating-orb orb-one" aria-hidden="true" /><span className="floating-orb orb-two" aria-hidden="true" />
     </div>
   </section>;
