@@ -1,0 +1,25 @@
+/* Shared reference typography and section rhythm. */
+:root{--font-body:'Goga',Arial,sans-serif;--page-gutter:clamp(20px,4vw,64px);font-family:var(--font-body)}
+body,button,input,textarea{font-family:var(--font-body)}
+h1,h2,h3,h4{font-family:var(--font-body)}
+h1 em,h2 em,h3 em,.intro-title em,.contact-editorial-grid h2 em,.about-page h1 em,.about-page h2 em,.marquee-heading h2 em,.compact-toolkit-heading h2 em{font-family:var(--font-body);font-style:normal}
+.intro-title{font-family:var(--font-body)}
+main>.section-pad{margin:24px var(--page-gutter) 0;border-radius:22px}
+main>.compact-toolkit{padding-top:100px;padding-bottom:30px}
+main>.folder-work-section{padding-top:95px;padding-bottom:60px}
+main>.approach-section{padding:0}
+main>.contact-redesigned{padding-top:110px;padding-bottom:30px;margin-bottom:24px}
+.section-marker{left:6%;right:6%;top:27px;padding-bottom:18px}
+.hero-intro h1{font-weight:500;letter-spacing:-.055em;line-height:1.06}
+.hero-name,.film-footer-name,.loader-name{font-weight:600;letter-spacing:-.075em}
+.hero-name{font-size:clamp(60px,15.2vw,245px)}
+.hero-intro{top:23%}
+.scroll-intro .intro-title{font-weight:500;letter-spacing:-.06em;line-height:1.08}
+.approach-statement h2,.approach-details h3{font-weight:500;letter-spacing:-.06em}
+.contact-redesigned .contact-editorial-grid h2{font-weight:500;letter-spacing:-.06em;line-height:1.04}
+.about-page-hero h1,.about-personal-copy h2,.about-principles-heading h2,.about-process-intro h2,.about-projects-heading h2,.about-page-cta h2{letter-spacing:-.055em;line-height:1.06}
+.about-project-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}
+.compact-toolkit-heading h2{font-weight:500;letter-spacing:-.05em}
+.navigation{padding-inline:var(--page-gutter)}
+@media(max-width:900px){main>.section-pad{margin-inline:20px}.hero-intro{top:24%}}
+@media(max-width:600px){main>.section-pad{margin:14px 10px 0;border-radius:16px}main>.compact-toolkit{padding:88px 6% 26px}main>.folder-work-section{padding:85px 6% 35px}main>.approach-section{padding:0}main>.contact-redesigned{padding:90px 6% 25px;margin-bottom:14px}.hero-name{font-size:15.3vw}.hero-intro h1{font-size:clamp(32px,8.7vw,44px)}.section-marker{top:23px}.about-project-links{grid-template-columns:1fr;gap:28px}.navigation{padding-inline:20px}}

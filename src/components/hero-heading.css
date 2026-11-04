@@ -1,0 +1,29 @@
+﻿/* Reference banner: two elastic words surrounding a fixed project window. */
+.hero .reference-hero-name{--first-width:38%;--first-scale:1;--last-scale:1;display:grid;grid-template-columns:var(--first-width) calc(24% - 16px) minmax(0,1fr);gap:12px;align-items:center;bottom:16%;padding:0;line-height:1;letter-spacing:-.065em;font-size:clamp(80px,15vw,245px);height:1em}
+.reference-hero-name .name-first,.reference-hero-name .name-last{position:relative;display:block;width:100%;height:1em;transform:none;overflow:visible;will-change:auto}
+.reference-hero-name .hero-word-text{position:absolute;top:0;display:block;white-space:nowrap;font-family:'Goga',Arial,sans-serif;font-weight:600;font-size:inherit;line-height:1;letter-spacing:-.065em;transform-origin:left center;transform:scaleX(var(--first-scale));will-change:transform}
+.reference-hero-name .name-last .hero-word-text{right:0;transform-origin:right center;transform:scaleX(var(--last-scale))}
+.hero-inline-preview{display:block;position:relative;height:.85em;width:100%;border-radius:7px;overflow:hidden;transform:translateY(.035em);isolation:isolate;background:#dcbca4;transition:box-shadow .3s}
+.hero-inline-slides{position:absolute;inset:0}.hero-inline-slides>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateY(12%) scale(1.04);transition:opacity .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.hero-inline-slides>img.is-current{opacity:1;transform:translateY(0) scale(1)}
+.hero-preview-label{position:absolute;left:10px;right:10px;bottom:8px;font-size:9px;line-height:1;letter-spacing:0;text-align:right;font-weight:400;color:#faf6ef;background:#171a1ba8;padding:8px;border-radius:4px;opacity:0;transition:opacity .2s}
+.hero-inline-preview:hover .hero-preview-label,.hero-inline-preview:focus-visible .hero-preview-label{opacity:1}.hero-inline-preview:hover{box-shadow:0 10px 30px #0003}
+.hero-role{position:absolute;right:4%;bottom:10.5%;margin:0;color:#ffbc95;font-size:clamp(13px,1.8vw,26px);font-weight:500;letter-spacing:-.045em;line-height:1.15;animation:enter 1s .4s both}
+@media(max-width:600px){.hero .reference-hero-name{font-size:15vw;bottom:24%;gap:7px;grid-template-columns:var(--first-width) calc(24% - 16px) minmax(0,1fr)}.hero-inline-preview{height:1em;border-radius:4px}.hero-role{bottom:17%;left:6%;right:6%;text-align:right;font-size:12px}.hero-preview-label{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-inline-slides>img{transition:none;transform:none}.reference-hero-name .hero-word-text{will-change:auto}}
+
+/* Match the recording: the image slides between two continuously elastic words. */
+.hero .reference-hero-name{--first-width:40%;--preview-width:26%;grid-template-columns:var(--first-width) var(--preview-width) minmax(0,1fr);gap:10px}
+.hero-inline-preview{height:.78em;transform:translateY(.015em);border-radius:5px;box-shadow:none;transition:none}
+.hero-inline-preview:hover{box-shadow:none}
+.hero-inline-slides>img{transform:none;opacity:0;transition:opacity .16s linear;object-position:center 12%}
+.hero-inline-slides>img.is-current{opacity:1;transform:none}
+.hero-preview-label{display:none}
+.hero-role{bottom:11.5%;font-size:clamp(14px,2.15vw,31px);letter-spacing:-.045em}
+@media(max-width:600px){.hero .reference-hero-name{grid-template-columns:var(--first-width) var(--preview-width) minmax(0,1fr);gap:5px}.hero-inline-preview{height:.8em;border-radius:3px}.hero-role{bottom:17%;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero-inline-slides>img{transition:none}}
+
+/* Keep the project window compact and leave clear space beside both words. */
+.hero .reference-hero-name{left:4%;right:4%;column-gap:18px;--preview-width:clamp(80px,22vw,282px)}
+.hero .hero-inline-preview{height:auto;aspect-ratio:1.9;width:100%;max-width:300px;transform:translateY(.015em)}
+@media(max-width:900px){.hero .reference-hero-name{column-gap:13px}}
+@media(max-width:600px){.hero .reference-hero-name{left:5%;right:5%;column-gap:7px}.hero .hero-inline-preview{aspect-ratio:1.55}}
