@@ -82,7 +82,7 @@ export default function HeroSection() {
   }, [reduced]);
 
   return <section className="hero" id="home" aria-label="Banner" ref={hero}>
-    <img className="hero-image" src="/images/landscape.jpg" alt="Sunrise over a misty landscape" fetchPriority="high" />
+    <img className="hero-image" src="/images/anmol-portrait.jpeg" alt="Anmol Patial with mountains in the background" fetchPriority="high" />
     <div className="hero-shade" /><div className="hero-mouse-light" aria-hidden="true" />
     <div className="hero-intro"><h1>Web design &<br />digital experiences.</h1></div>
     <div className="hero-name reference-hero-name" ref={name} aria-label="Anmol Patial">

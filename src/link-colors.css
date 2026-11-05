@@ -1,0 +1,19 @@
+/* Keep links and their arrows in the surrounding text color in every state. */
+a,
+a:visited,
+a:hover,
+a:active,
+a .arrow,
+.folder-project-link {
+  color: inherit !important;
+}
+
+.folder-project-link {
+  border-bottom-color: currentColor;
+}
+
+/* The project dialog action uses the same text color as its content. */
+.live-website-link {
+  background: transparent;
+  border: 1px solid currentColor;
+}

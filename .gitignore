@@ -2,3 +2,11 @@ node_modules/
 dist/
 .env*
 !.env.example
+.vercel/
+.browser-check/
+.browser-check-projects/
+.browser-mobile-check/
+.browser-video-check/
+
+.vercel
+.env*

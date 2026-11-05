@@ -38,5 +38,7 @@ main>.folder-work-section{background:#faf6ef;overflow:clip;padding:90px 4% 45px;
 @media(prefers-reduced-motion:reduce){.scroll-folder-work .folder-file{transform:translateY(calc(-12px - var(--file-index)*9px));scale:1;transition:none}}
 
 /* The fourth project fans out to the lower left of the portfolio folder. */
+.scroll-folder-work .folder-file:nth-child(5){--fly-x:calc(var(--folder-spread-distance)*.8);--fly-y:-65px;--fly-angle:18deg}
+.scroll-folder-work .folder-file:nth-child(6){--fly-x:calc(var(--folder-spread-distance)*.85);--fly-y:115px;--fly-angle:8deg}
 .scroll-folder-work .folder-file:nth-child(4){--fly-x:calc(var(--folder-spread-distance)*-.75);--fly-y:95px;--fly-angle:-8deg;transition-duration:1.1s}
 @media(max-width:600px){.scroll-folder-work .folder-file:nth-child(4){--fly-x:calc(var(--folder-spread-distance)*-.8);--fly-y:55px}}

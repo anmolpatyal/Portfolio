@@ -1,0 +1,8 @@
+.git
+.browser-check
+.browser-check-projects
+.browser-mobile-check
+.browser-video-check
+node_modules
+dist
+.env*

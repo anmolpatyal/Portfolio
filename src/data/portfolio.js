@@ -1,5 +1,27 @@
-export const email = 'honeyanmol437@gamil.com';
+export const email = 'honeyanmol437@gmail.com';
 export const projects = [
+  {
+    "name": "Brandfy",
+    "category": "AI branding / Product website",
+    "platform": "Product website",
+    "color": "blue",
+    "title": ["Build a brand.", "Shape every detail."],
+    "label": "BRANDFY",
+    "image": "/images/brandfy.png",
+    "url": "https://brandfy.ai/",
+    "description": "A product website for an AI branding assistant, showcasing guided workflows for logos, brand strategy, mockups, and brand images, with editing tools and downloadable brand assets."
+  },
+  {
+    "name": "Sacred Archive / Sawalmem",
+    "category": "Webflow / Culture & conservation",
+    "platform": "Webflow",
+    "color": "green",
+    "title": ["Sacred waters.", "Living traditions."],
+    "label": "SACRED ARCHIVE / SAWALMEM",
+    "image": "/images/sacred-archive.png",
+    "url": "https://sacred-archive.webflow.io/",
+    "description": "A storytelling website presenting Sawalmem's work with the Winnemem Wintu: restoring ancestral land, returning salmon to the McCloud River, and sustaining language and living traditions."
+  },
   {
     "name": "Stadium Custom Kicks",
     "category": "Shopify / E-commerce",
@@ -43,15 +65,15 @@ export const projects = [
     "description": "A digital agency website presenting web development, web design, digital marketing, and IT services for businesses."
   },
   {
-    "name": "Sebi’s Daughters",
-    "category": "Shopify / Wellness e-commerce",
+    "name": "SolaGarden",
+    "category": "Shopify / Outdoor lighting e-commerce",
     "platform": "Shopify",
     "color": "green",
-    "title": ["Sebi’s Daughters", "Natural wellness."],
-    "label": "SEBI’S DAUGHTERS",
-    "image": "/images/sebis-daughters.png",
-    "url": "https://sebisdaughters.com/",
-    "description": "A Shopify wellness storefront featuring herbal products, seamoss collections, and bath and body essentials. Product collections, bundles, and category navigation help shoppers explore the range."
+    "title": ["SolaGarden", "Light up the outdoors."],
+    "label": "SOLAGARDEN",
+    "image": "/images/solagarden.png",
+    "url": "https://www.solagarden.com.au/",
+    "description": "An Australian Shopify storefront for solar-powered outdoor lighting. Explore festoon, garden, deck, and pathway lights through product collections, bundles, and customer reviews."
   }
 ];
 export const services = [

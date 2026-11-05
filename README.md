@@ -9,6 +9,14 @@ npm.cmd install
 npm.cmd run dev
 ```
 
+### Open on a phone
+
+Connect the phone and computer to the same Wi-Fi/router. Open the `Network`
+URL printed by Vite (for example, `http://192.168.29.208:5173`) on the phone.
+`localhost` on a phone points to the phone itself. Keep the dev server running.
+The dev and preview servers listen on the local network through `vite.config.js`.
+If Windows Firewall prompts for Node.js access, allow it on your private network.
+
 ## Production build
 
 ```bash
@@ -16,9 +24,16 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
+## Public hosting on Vercel
+
+Run `npx vercel login` once, then `npx vercel --prod` from this project.
+Use the production URL returned by Vercel to share the portfolio on any network.
+`vercel.json` configures the Vite build and the `/about` page route.
+Local browser profiles are excluded from deployment by `.vercelignore`.
+
 ## Personalize
 
-- Update the email constant in `src/data/portfolio.js` (currently `honeyanmol437@gamil.com`).
+- Update the email constant in `src/data/portfolio.js` (currently `honeyanmol437@gmail.com`).
 - Project entries in `src/data/portfolio.js` now show Stadium Custom Kicks (Shopify), Growth Marketing Team, and Kaswebtech Solutions, with local screenshots and live website links.
 - Edit your introduction, services, and toolkit in `src/App.jsx`.
 - Hero photo: `public/images/anmol-portrait.jpeg`, supplied by Anmol. The warm color filter, dark overlay, responsive crop, and mouse parallax are styled in `src/styles.css`.
